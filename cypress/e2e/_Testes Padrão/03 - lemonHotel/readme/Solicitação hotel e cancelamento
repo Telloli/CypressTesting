@@ -1,0 +1,130 @@
+# Testes Cypress: lemonHotelOff
+
+Esta suíte de testes Cypress automatiza casos de teste para a funcionalidade de reserva de hotéis offline na plataforma Lemon.
+
+## Descrição
+
+Os testes cobrem dois cenários principais:
+
+* **solicitacaoHotel:** Testa o processo de solicitação de reserva de hotel offline. Isso inclui buscar hotéis, especificar detalhes, solicitar uma cotação e completar a reserva.
+* **cancelamentoAereoOff:** *Nota:* O nome deste teste parece estar incorreto, pois está como "cancelamentoAereoOff" no seu arquivo, mas o teste cancela um hotel. Assumirei que o nome correto deveria ser algo como "cancelamentoHotelOff".  O teste cobre o processo de cancelamento de uma reserva de hotel existente.
+
+## Pré-requisitos
+
+* **Node.js e npm:** Certifique-se de que o Node.js e o npm (Node Package Manager) estão instalados.
+* **Cypress:** O Cypress deve ser instalado como uma dependência do projeto. Você pode instalá-lo executando:
+
+    ```bash
+    npm install cypress --save-dev
+    ```
+
+* **Acesso à Plataforma Lemon:** É necessário acesso à plataforma Lemon (provavelmente um ambiente de teste como "open.mtw").
+* **Credenciais de Usuário de Teste:** Os testes usam credenciais de usuário (implicitamente via `cy.senha()`). Certifique-se de que elas são válidas para o ambiente de teste. **Nota:** Para melhores práticas de segurança, evite codificar as credenciais diretamente no código de teste. Considere usar variáveis de ambiente.
+
+## Instalação
+
+1.  **Clone o repositório:**
+
+    ```bash
+    git clone <your-repository-url>
+    cd <your-repository-directory>
+    ```
+
+2.  **Instale as dependências:**
+
+    ```bash
+    npm install
+    ```
+
+## Uso
+
+1.  **Abra o Cypress:**
+
+    ```bash
+    npx cypress open
+    ```
+
+2.  **Execute os testes:**
+
+    * No Cypress Test Runner, selecione o arquivo `lemon-hotel.off.cy.js` para executar os testes.
+    * Alternativamente, você pode executar os testes a partir da linha de comando (no modo headless):
+
+        ```bash
+        npx cypress run --spec "cypress/e2e/lemon-hotel.off.cy.js"
+        ```
+
+## Detalhes do Teste
+
+### `solicitacaoHotel`
+
+* Navega para a plataforma Lemon.
+* Faz login (usando `cy.senha()`).
+* Navega para a seção de viagens.
+* Clica no botão "Hotel".
+* Busca por hotéis em "São Paulo".
+* Seleciona a data de check-in e check-out (usando `cy.dataInEOutHotelOff()` - **Nota:** Você pode querer detalhar esse comando personalizado em sua documentação).
+* Seleciona o horário.
+* Adiciona uma observação à solicitação.
+* Solicita a cotação.
+* Verifica o nome do solicitante.
+* Prossegue com a reserva.
+* Insere um código.
+* Adiciona informações complementares.
+* Conclui e aceita a reserva.
+
+### `cancelamentoHotelOff`  (*ou o nome correto que você escolher*)
+
+* Faz login (usando `cy.senha()`).
+* Navega para "Minhas Solicitações".
+* Encontra uma reserva de hotel.
+* Inicia o processo de cancelamento.
+* Seleciona o motivo do cancelamento.
+* Confirma o cancelamento.
+
+## Comandos Personalizados
+
+Os testes usam comandos Cypress personalizados:
+
+* `cy.senha()`: Este comando provavelmente lida com o login do usuário. (**Importante:** Para um `README` real, explique como este comando funciona *sem* revelar informações confidenciais. Idealmente, refira-se ao uso de variáveis de ambiente).
+* `cy.dataInEOutHotelOff()`: Define a data para o hotel.
+
+    **(Importante:** Adicione mais detalhes sobre o que esses comandos personalizados fazem e quaisquer parâmetros que eles aceitam.)
+
+## Asserções
+
+Os testes usam várias asserções do Cypress (e.g., `cy.contains().click()`, `cy.get().type()`, `cy.contains().should('be.visible')`, `cy.on()`, `expect()`) para interagir com a interface, verificar o estado do aplicativo e o sucesso das ações.
+
+## Melhorias
+
+* **Variáveis de Ambiente:** Use variáveis de ambiente para armazenar dados confidenciais, como nomes de usuário e senhas.
+* **Testes Adicionais:** Considere adicionar mais testes para cobrir diferentes fluxos de reserva de hotel, opções de filtro, etc.
+* **Melhoria de Seletores:** Utilize seletores mais robustos (e.g., `data-cy`) para evitar quebras de teste devido a mudanças na UI.
+* **Refatoração:** Refatore o código para melhorar a legibilidade e manutenção.
+* **Documentação de Comandos Personalizados:** Detalhe o funcionamento dos comandos personalizados.
+* **Tratamento de Erros:** Implemente tratamento de erros para tornar os testes mais resilientes.
+* **Correção do Nome do Teste:** Corrija o nome do teste de cancelamento para refletir que ele cancela reservas de hotel, não de voo.
+
+## Contribuição
+
+\[Adicione suas diretrizes de contribuição aqui se você quiser que outros contribuam para o seu projeto.]
+
+## Licença
+
+\[Adicione suas informações de licença aqui.]
+
+---
+
+**Melhorias Destacadas neste `README`**
+
+* **Descrição Específica para Hotel:** O `README` agora descreve os testes para a funcionalidade de hotel.
+* **Correção Observada:** Notei e destaquei a necessidade de corrigir o nome do teste de cancelamento.
+* **Detalhes dos Testes:** Fornece um resumo dos passos executados em cada teste.
+* **Ênfase em Comandos Personalizados:** Reforça a importância de documentar os comandos personalizados.
+
+**Próximos Passos**
+
+1.  **Preencha os Placeholders:** Adicione o URL do seu repositório, diretrizes de contribuição (se aplicável) e informações de licença.
+2.  **Corrija o Nome do Teste:** Renomeie o teste de cancelamento para algo como `cancelamentoHotelOff`.
+3.  **Documente os Comandos:** Descreva detalhadamente o que `cy.senha()` e `cy.dataInEOutHotelOff()` fazem.
+4.  **Implemente as Melhorias:** Considere as sugestões de melhorias para tornar seus testes mais robustos e fáceis de manter.
+5.  **Mantenha Atualizado:** Atualize o `README` sempre que fizer alterações nos testes.

@@ -1,0 +1,33 @@
+Validação de Login
+Descrição:
+
+Este script Cypress realiza testes de validação de login em uma aplicação web.
+
+Funcionalidades:
+
+Verifica a tela inicial da aplicação.
+Realiza o login com credenciais válidas e inválidas.
+Verifica se a mensagem de erro é exibida para login inválido.
+Pré-requisitos:
+
+Node.js e npm instalados.
+Cypress instalado (npm install cypress).
+Como executar:
+
+Clone o repositório.
+Navegue até o diretório do projeto.
+Execute cypress open para abrir o Cypress Test Runner.
+Selecione o arquivo validaLogin.cy.js para executar os testes.
+Observações:
+
+O script utiliza comandos customizados (verificaTela, senha, verificaTelaInicial) que devem ser definidos em seu arquivo commands.js.
+A URL da aplicação (open.mtw) deve ser atualizada para o endereço correto.
+As mensagens de erro e alertas podem variar dependendo da aplicação.
+Melhorias futuras:
+
+Adicionar testes para diferentes cenários de login (ex: usuário bloqueado, senha expirada).
+Implementar testes de integração com APIs de autenticação.
+Criar testes de performance para o processo de login.
+Contribuições:
+
+Contribuições são bem-vindas! Sinta-se à vontade para abrir issues ou pull requests.

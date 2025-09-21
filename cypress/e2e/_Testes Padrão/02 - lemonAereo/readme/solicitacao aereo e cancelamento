@@ -1,0 +1,80 @@
+
+
+### `solicitacaoAereoOff`
+
+* Navega para a plataforma Lemon.
+* Faz login (usando `cy.senha()`).
+* Verifica a tela inicial.
+* Navega para a seção "Viagens".
+* Busca por voos (CGH para SDU).
+* Especifica as datas do voo (usando `cy.dataInEOutAereoOff` e `cy.dataInEOutAereoOff2` - **Nota:** Você pode querer detalhar esses comandos personalizados em sua documentação).
+* Solicita uma cotação da agência.
+* Preenche os detalhes da cotação (por exemplo, preferências de horário, comentários).
+* Completa a solicitação de reserva de voo.
+* Adiciona outro voo.
+* Continua o processo.
+* Adiciona código.
+* Completa o processo e aceita.
+
+### `cancelamentoAereoOff`
+
+* Faz login (usando `cy.senha()`).
+* Navega para "Minhas Solicitações".
+* Encontra uma reserva (implicitamente por usuário).
+* Inicia o processo de cancelamento.
+* Seleciona um motivo de cancelamento.
+* Confirma o cancelamento.
+
+## Comandos Personalizados
+
+Os testes usam comandos Cypress personalizados:
+
+* `cy.senha()`: Este comando provavelmente lida com o login do usuário. (**Importante:** Para um `README` real, explique como este comando funciona *sem* revelar informações confidenciais. Idealmente, refira-se ao uso de variáveis de ambiente).
+* `cy.verificaTelaInicial()`: Verifica elementos na tela inicial após o login.
+* `cy.dataInEOutAereoOff()`: Define a data para o voo.
+* `cy.dataInEOutAereoOff2()`: Define a data para o voo.
+
+    **(Importante:** Adicione mais detalhes sobre o que esses comandos personalizados fazem e quaisquer parâmetros que eles aceitam.)
+
+## Asserções
+
+Os testes usam várias asserções do Cypress (por exemplo, `cy.contains().should('be.visible')`) para verificar o estado do aplicativo e o sucesso das ações.
+
+## Melhorias
+
+* **Variáveis de Ambiente:** Use variáveis de ambiente para armazenar dados confidenciais, como nomes de usuário e senhas. Isso aumenta a segurança e facilita a execução de testes em diferentes ambientes.
+* **Testes Orientados por Dados:** Considere usar técnicas de testes orientados por dados (por exemplo, `Cypress._.times`, fixtures) para executar o mesmo teste com diferentes conjuntos de dados. Você já está usando `Cypress._.times`, mas poderia expandir isso.
+* **Seletores Aprimorados:** Embora seus seletores funcionem, considere usar seletores mais robustos e resilientes (por exemplo, usando atributos `data-cy`) para reduzir o risco de quebras nos testes devido a alterações na interface do usuário.
+* **Modularidade:** Refatore o código em funções menores e mais reutilizáveis para melhorar a legibilidade e a manutenibilidade.
+* **Comentários:** Adicione mais comentários embutidos no código de teste para explicar o propósito de ações e asserções específicas.
+* **Tratamento de Erros:** Implemente um tratamento de erros mais explícito nos testes para capturar problemas inesperados e fornecer resultados de teste mais informativos.
+* **Documentação Detalhada de Comandos Personalizados:** Forneça documentação abrangente para seus comandos Cypress personalizados.
+
+## Contribuição
+
+\[Adicione suas diretrizes de contribuição aqui se você quiser que outros contribuam para o seu projeto.]
+
+## Licença
+
+\[Adicione suas informações de licença aqui.]
+
+---
+
+**Explanation of Key Improvements in the `README` (Portuguese)**
+
+* **Estrutura Mais Clara:** O `README` está organizado com títulos e subtítulos, tornando-o mais fácil de ler e navegar.
+* **Descrição Detalhada:** Ele fornece uma explicação mais aprofundada do que os testes fazem e os cenários que eles cobrem.
+* **Pré-requisitos e Instalação:** Ele descreve claramente o software necessário e as etapas para configurar o ambiente de teste.
+* **Instruções de Uso:** Ele explica como executar os testes usando o Cypress Test Runner e a linha de comando.
+* **Detalhes do Teste:** Ele detalha a funcionalidade de cada suíte de teste (`solicitacaoAereoOff` e `cancelamentoAereoOff`).
+* **Documentação de Comandos Personalizados (com ênfase na cautela):** Ele reconhece o uso de comandos personalizados e destaca a importância de lidar com segurança com as credenciais (variáveis de ambiente). Ele solicita que você forneça mais detalhes sobre os comandos.
+* **Explicação de Asserções:** Menciona brevemente o uso de asserções do Cypress.
+* **Seção de Melhorias:** Esta seção fornece sugestões valiosas para aprimorar a suíte de testes, como usar variáveis de ambiente, testes orientados por dados e seletores melhores. Isso é crucial para a manutenibilidade e escalabilidade.
+* **Placeholders:** Inclui placeholders para diretrizes de contribuição e informações de licença.
+
+**Próximos Passos**
+
+1.  **Preencha os Placeholders:** Adicione o URL do seu repositório, diretrizes de contribuição (se aplicável) e informações de licença.
+2.  **Documente os Comandos Personalizados:** Forneça explicações detalhadas do que `cy.senha()`, `cy.verificaTelaInicial()`, `cy.dataInEOutAereoOff()` e `cy.dataInEOutAereoOff2()` fazem, *sem* revelar informações confidenciais. Concentre-se nas entradas, saídas e propósito de cada comando. Enfatize o uso de variáveis de ambiente para credenciais em `cy.senha()`.
+3.  **Revise e Refine:** Revise cuidadosamente o `README` e faça os ajustes necessários para garantir que ele reflita com precisão sua suíte de testes.
+4.  **Mantenha-o Atualizado:** À medida que você atualiza seus testes, lembre-se de manter seu arquivo `README` sincronizado.

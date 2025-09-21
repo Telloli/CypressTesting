@@ -1,0 +1,96 @@
+# Testes de API com Cypress: Lemon
+
+Esta suíte de testes Cypress verifica a API da plataforma Lemon.
+
+## Descrição
+
+O teste incluído nesta suíte verifica o status e o conteúdo de uma resposta da API. Especificamente, ele faz uma requisição `GET` para um arquivo JSON e verifica:
+
+* Se o código de status da resposta é 200 (OK).
+* Se o corpo da resposta não está vazio.
+* Se o corpo da resposta contém a propriedade "AEREO".
+* Se o valor da propriedade "AEREO" é igual a "Aéreo".
+
+## Pré-requisitos
+
+* **Node.js e npm:** Certifique-se de que o Node.js e o npm (Node Package Manager) estão instalados.
+* **Cypress:** O Cypress deve ser instalado como uma dependência do projeto. Você pode instalá-lo executando:
+
+    ```bash
+    npm install cypress --save-dev
+    ```
+
+* **Acesso à API da Lemon:** É necessário acesso à API da plataforma Lemon. A URL base utilizada no teste é `https://selfbooking.lemontech.com.br/NewSelfbooking`.
+
+## Instalação
+
+1.  **Clone o repositório:**
+
+    ```bash
+    git clone <your-repository-url>
+    cd <your-repository-directory>
+    ```
+
+2.  **Instale as dependências:**
+
+    ```bash
+    npm install
+    ```
+
+## Uso
+
+1.  **Abra o Cypress:**
+
+    ```bash
+    npx cypress open
+    ```
+
+2.  **Execute os testes:**
+
+    * No Cypress Test Runner, selecione o arquivo `api-lemon.cy.js` para executar o teste.
+    * Alternativamente, você pode executar os testes a partir da linha de comando (no modo headless):
+
+        ```bash
+        npx cypress run --spec "cypress/e2e/api-lemon.cy.js"
+        ```
+
+## Detalhes do Teste
+
+### `get de status em api após login`
+
+* Faz uma requisição `GET` para a URL: `https://selfbooking.lemontech.com.br/NewSelfbooking/assets/i18n/app/pt-br.json?_NAME_TAB_SESSION=undefined`.
+* Verifica se o status da resposta é igual a 200.
+* Verifica se o corpo da resposta não está vazio.
+* Verifica se o corpo da resposta possui a propriedade "AEREO" e se seu valor é "Aéreo".
+
+## Asserções
+
+O teste utiliza asserções do Cypress para verificar o status e o conteúdo da resposta da API:
+
+* `expect(retorno.status).to.be.equal(200)`: Verifica o código de status da resposta.
+* `expect(retorno.body).is.not.empty`: Verifica se o corpo da resposta não está vazio.
+* `expect(retorno.body).to.have.property('AEREO')`: Verifica se o corpo da resposta possui a propriedade "AEREO".
+* `expect(retorno.body.AEREO).to.be.equal('Aéreo')`: Verifica o valor da propriedade "AEREO".
+
+## Melhorias
+
+* **Testes Adicionais:** Considere adicionar mais testes para cobrir diferentes endpoints da API, métodos HTTP (POST, PUT, DELETE, etc.), e cenários de erro.
+* **Validação de Schema:** Para uma validação mais robusta do corpo da resposta, você pode usar uma biblioteca para validar o schema do JSON (por exemplo, `ajv`).
+* **Parametrização:** Se necessário, parametrize a URL ou outros dados de entrada para tornar o teste mais flexível e reutilizável.
+* **Organização dos Testes:** Se a suíte de testes crescer, considere organizar os testes em arquivos ou pastas diferentes para melhor manutenibilidade.
+* **Variáveis de Ambiente:** Se você precisar configurar a URL da API ou outros dados, use variáveis de ambiente para facilitar a configuração em diferentes ambientes.
+
+## Contribuição
+
+\[Adicione suas diretrizes de contribuição aqui se você quiser que outros contribuam para o seu projeto.]
+
+## Licença
+
+\[Adicione suas informações de licença aqui.]
+
+---
+
+**Melhorias Destacadas neste `README`**
+
+* **Foco em Testes de API:** O `README` agora se concentra especificamente nos testes de API.
+* **Descrição Detalhada do Teste:** Ele fornece uma descrição clara do que o teste faz
